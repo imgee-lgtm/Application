@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DoneDee</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="My Homework">
+  <meta name="theme-color" content="#fbd9f6">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>📝 My Homework</h1>
+
+    <div id="alerts" hidden></div>
+
+    <form id="form">
+      <label>วันที่สั่ง <input id="date" type="date" required></label>
+      <label>วิชา <input id="subject" list="subjects" required></label>
+      <datalist id="subjects"></datalist>
+      <label>งานที่ได้รับ <input id="detail" required></label>
+      <label>กำหนดส่ง (เว้นว่างได้) <input id="due" type="date"></label>
+      <button type="submit" id="submit">เพิ่มการบ้าน</button>
+      <button type="button" id="cancel" hidden>ยกเลิกการแก้ไข</button>
+    </form>
+
+    <p id="summary"></p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Subject</th><th>Assignment work</th><th>Deadline</th><th>Finished</th><th></th></tr>
+        </thead>
+        <tbody id="list"></tbody>
+      </table>
+    </div>
+
+    <p><label>นำเข้ารายการจากไฟล์ <input id="import" type="file" accept=".json,application/json"></label></p>
+  </main>
+
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
