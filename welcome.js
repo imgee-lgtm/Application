@@ -1,5 +1,5 @@
 // หน้าต้อนรับ: ทักทายตามเวลา ปัดขึ้นเพื่อเข้าหน้าจดการบ้าน
-const NAME = 'Gee'; // เปลี่ยนชื่อตรงนี้ได้
+const NAME = 'Saranya'; // เปลี่ยนชื่อตรงนี้ได้
 
 const welcome = document.getElementById('welcome');
 const homework = document.getElementById('homework');
