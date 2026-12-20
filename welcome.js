@@ -43,6 +43,43 @@ function moveWelcome(y, ms) {
   welcome.style.opacity = String(Math.max(0, 1 - Math.abs(y) / (window.innerHeight * 0.7)));
 }
 
+// คำว่า Welcome ถูกเขียนทีละตัวอักษร: เส้นขอบวาดก่อน แล้วสีค่อย ๆ เติมเข้าไป
+const inkPaths = [...document.querySelectorAll('#welcomeInk .ink')];
+const inkLens = inkPaths.map(p => p.getTotalLength());
+let inkFrame = 0;
+
+function resetInk() {
+  cancelAnimationFrame(inkFrame);
+  inkPaths.forEach((p, i) => {
+    p.style.strokeDasharray = inkLens[i];
+    p.style.strokeDashoffset = inkLens[i];
+    p.style.fillOpacity = '0';
+    p.style.strokeOpacity = '0';
+  });
+}
+
+function writeWelcome() {
+  resetInk();
+  const duration = reduceMotion ? 1 : 2600;
+  const start = performance.now();
+  const n = inkPaths.length;
+  const WINDOW = 0.42; // ช่วงเวลาที่แต่ละตัวอักษรใช้เขียน (สัดส่วนของทั้งหมด)
+  const ease = v => 1 - Math.pow(1 - v, 3);
+  const step = now => {
+    const t = Math.min(1, (now - start) / duration);
+    inkPaths.forEach((p, i) => {
+      const from = (i / n) * (1 - WINDOW);
+      const k = Math.max(0, Math.min(1, (t - from) / WINDOW));
+      p.style.strokeOpacity = k > 0 ? '1' : '0';
+      p.style.strokeDashoffset = inkLens[i] * (1 - ease(Math.min(1, k * 1.7)));
+      p.style.fillOpacity = String(Math.max(0, (k - 0.55) / 0.45));
+    });
+    if (t < 1) inkFrame = requestAnimationFrame(step);
+    else inkPaths.forEach(p => { p.style.strokeOpacity = '0'; p.style.fillOpacity = '1'; });
+  };
+  inkFrame = requestAnimationFrame(step);
+}
+
 let busy = false;
 
 function showHomework() {
@@ -134,6 +171,7 @@ document.getElementById('changeName').onclick = () => {
   welcome.hidden = true;
   setup.hidden = false;
   nameInput.value = userName;
+  writeWelcome();
   nameInput.focus();
 };
 
@@ -143,4 +181,6 @@ if (userName) {
 } else {
   welcome.hidden = true; // ยังไม่เคยใส่ชื่อ: เริ่มที่หน้าใส่ชื่อก่อน
   setup.hidden = false;
+  resetInk();
+  setTimeout(writeWelcome, 1800); // รอให้หน้าโลโก้จางหายก่อนแล้วค่อยเริ่มเขียน
 }

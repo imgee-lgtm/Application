@@ -147,3 +147,17 @@ body { width: 100%; min-height: 100vh; min-height: 100dvh; }
   padding: 4px 10px !important; border: none !important; text-decoration: underline; }
 
 #setup .app-icon { width: 96px; height: 96px; border-radius: 22%; box-shadow: 0 6px 18px rgba(160, 52, 143, 0.25); margin-bottom: 8px; }
+
+/* หน้าโลโก้เปิดแอป (ขึ้นก่อนทุกครั้ง แล้วค่อย ๆ จางหาย) */
+#splash { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(#fbd9f6, #f2f4f8); animation: splash-out 0.5s ease 1.5s forwards; }
+#splash img { width: 112px; height: 112px; border-radius: 22%; box-shadow: 0 8px 24px rgba(160, 52, 143, 0.28);
+  animation: splash-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes splash-pop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+
+/* คำว่า Welcome เขียนด้วยปากกา */
+#welcomeInk { margin: 8px 0; line-height: 0; }
+#welcomeInk svg { width: min(300px, 82vw); height: auto; overflow: visible; }
+#welcomeInk .ink { fill: #a0348f; stroke: #a0348f; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { #splash { animation-duration: 0.01s; animation-delay: 0.6s; } #splash img { animation: none; } }
