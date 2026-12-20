@@ -49,6 +49,18 @@ function showDate(value) {
     { day: 'numeric', month: 'short', year: '2-digit' });
 }
 
+// ใส่ไอคอน + ข้อความให้ปุ่ม (จอเล็กจะเห็นเฉพาะไอคอน)
+function setLabel(button, icon, text) {
+  button.title = text;
+  button.setAttribute('aria-label', text);
+  const i = document.createElement('span');
+  i.textContent = icon;
+  const t = document.createElement('span');
+  t.className = 'label';
+  t.textContent = ' ' + text;
+  button.replaceChildren(i, t);
+}
+
 // สร้างช่องในตาราง 1 ช่อง
 function cell(row, content, className = '') {
   const td = row.insertCell();
@@ -120,12 +132,12 @@ function render() {
     check.onchange = () => { task.done = check.checked; save(); };
 
     const edit = document.createElement('button');
-    edit.textContent = 'แก้ไข';
+    setLabel(edit, '✏️', 'แก้ไข');
     edit.className = 'edit';
     edit.onclick = () => startEdit(task);
 
     const del = document.createElement('button');
-    del.textContent = 'ลบ';
+    setLabel(del, '🗑️', 'ลบ');
     del.onclick = () => {
       if (confirm('ลบการบ้านนี้ใช่ไหม')) {
         if (editing === task) stopEdit();
@@ -143,7 +155,7 @@ function render() {
     actions.append(edit, ' ', del);
     if (!task.done && task.due && daysLeft(task.due) >= 0) {
       const remind = document.createElement('button');
-      remind.textContent = '🔔 เตือน';
+      setLabel(remind, '🔔', 'เตือน');
       remind.className = 'edit';
       remind.onclick = () => addToCalendar(task);
       actions.prepend(remind, ' ');

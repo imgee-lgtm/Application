@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DoneDee</title>
+  <title>My Homework</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-180.png">
   <meta name="apple-mobile-web-app-title" content="My Homework">
@@ -12,8 +12,20 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>📝 My Homework</h1>
+  <section id="welcome">
+    <div class="emoji" id="greetEmoji">🌸</div>
+    <h1 id="greetTitle"></h1>
+    <p id="greetText"></p>
+    <p id="welcomeSummary"></p>
+    <button type="button" id="enter">เข้าสมุดการบ้าน →</button>
+  </section>
+
+  <main id="homework" hidden>
+    <button type="button" id="back" aria-label="กลับหน้าแรก">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      หน้าแรก
+    </button>
+    <h1>📚 My Homework</h1>
 
     <div id="alerts" hidden></div>
 
@@ -31,7 +43,7 @@
     <div class="scroll">
       <table>
         <thead>
-          <tr><th>Date</th><th>Subject</th><th>Assignment</th><th>Deadline</th><th>Finished</th><th></th></tr>
+          <tr><th>Date</th><th>Subject</th><th>Assignment work</th><th>Deadline</th><th>Finished</th><th></th></tr>
         </thead>
         <tbody id="list"></tbody>
       </table>
@@ -40,6 +52,7 @@
     <p><label>นำเข้ารายการจากไฟล์ <input id="import" type="file" accept=".json,application/json"></label></p>
   </main>
 
+  <script src="welcome.js"></script>
   <script src="app.js"></script>
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
