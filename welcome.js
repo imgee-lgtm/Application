@@ -1,5 +1,10 @@
 // หน้าต้อนรับ: ทักทายตามเวลา ปัดขึ้นเพื่อเข้าหน้าจดการบ้าน
-const NAME = 'Saranya'; // เปลี่ยนชื่อตรงนี้ได้
+const NAME_KEY = 'homework-name';
+let userName = '';
+try { userName = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
+
+const setup = document.getElementById('setup');
+const nameInput = document.getElementById('nameInput');
 
 const welcome = document.getElementById('welcome');
 const homework = document.getElementById('homework');
@@ -22,7 +27,7 @@ function fillWelcome() {
   icon.textContent = emoji;
   // ☀️ หมุนช้า ๆ ส่วนไอคอนอื่นลอยขึ้นลง
   icon.className = emoji === '☀️' ? 'emoji sun' : 'emoji float';
-  document.getElementById('greetTitle').textContent = `${title}, ${NAME}`;
+  document.getElementById('greetTitle').textContent = `${title}, ${userName}`;
   document.getElementById('greetText').textContent = text;
   // สรุปจำนวนงานจากข้อมูลที่บันทึกไว้ (อ่านอย่างเดียว)
   let left = 0;
@@ -86,7 +91,7 @@ function showWelcome() {
 let startY = null;
 let dragY = 0;
 welcome.addEventListener('pointerdown', e => {
-  if (busy) return;
+  if (busy || e.target.closest('button')) return;
   startY = e.clientY;
   dragY = 0;
   welcome.setPointerCapture(e.pointerId);
@@ -107,9 +112,35 @@ welcome.addEventListener('pointerup', endDrag);
 welcome.addEventListener('pointercancel', endDrag);
 welcome.addEventListener('wheel', e => { if (e.deltaY > 10) showHomework(); }, { passive: true });
 document.addEventListener('keydown', e => {
+  if (e.target.closest('button, input')) return;
   if (!welcome.hidden && ['ArrowDown', 'PageDown', 'Enter', ' '].includes(e.key)) showHomework();
 });
 
 document.getElementById('back').onclick = showWelcome;
-fillWelcome();
+
+// ลงทะเบียนชื่อ: บันทึกในเครื่อง แล้วไปหน้าทักทาย
+document.getElementById('nameForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = nameInput.value.trim();
+  if (!name) return;
+  userName = name;
+  try { localStorage.setItem(NAME_KEY, name); } catch (err) {}
+  nameInput.blur();
+  setup.hidden = true;
+  showWelcome();
+});
+
+document.getElementById('changeName').onclick = () => {
+  welcome.hidden = true;
+  setup.hidden = false;
+  nameInput.value = userName;
+  nameInput.focus();
+};
+
 homework.hidden = true;
+if (userName) {
+  fillWelcome();
+} else {
+  welcome.hidden = true; // ยังไม่เคยใส่ชื่อ: เริ่มที่หน้าใส่ชื่อก่อน
+  setup.hidden = false;
+}

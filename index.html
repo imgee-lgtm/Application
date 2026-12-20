@@ -12,14 +12,26 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
+  <section id="setup" hidden>
+    <img class="app-icon" src="icon-192.png" alt="" width="96" height="96">
+    <h1>ยินดีต้อนรับ</h1>
+    <p>ใส่ชื่อเล่นของคุณก่อนเริ่มใช้งานนะ</p>
+    <form id="nameForm">
+      <input id="nameInput" maxlength="20" placeholder="ชื่อเล่น" autocomplete="off" required>
+      <button type="submit">เริ่มใช้งาน</button>
+    </form>
+    <small>ชื่อนี้เก็บไว้ในเครื่องคุณเท่านั้น</small>
+  </section>
+
   <section id="welcome">
     <div class="emoji" id="greetEmoji">🌸</div>
     <h1 id="greetTitle"></h1>
     <p id="greetText"></p>
     <p id="welcomeSummary"></p>
+    <button type="button" id="changeName">เปลี่ยนชื่อ</button>
     <div id="swipeHint" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
       <span>เลื่อนขึ้นเพื่อดูการบ้าน</span>
@@ -58,8 +70,8 @@
     <p><label>นำเข้ารายการจากไฟล์ <input id="import" type="file" accept=".json,application/json"></label></p>
   </main>
 
-  <script src="welcome.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="welcome.js?v=15"></script>
+  <script src="app.js?v=15"></script>
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
