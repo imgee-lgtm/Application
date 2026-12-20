@@ -1,8 +1,11 @@
-// หน้าต้อนรับ: ทักทายตามเวลา แล้วกดเข้าไปหน้าจดการบ้าน
+// หน้าต้อนรับ: ทักทายตามเวลา ปัดขึ้นเพื่อเข้าหน้าจดการบ้าน
 const NAME = 'Gee'; // เปลี่ยนชื่อตรงนี้ได้
 
 const welcome = document.getElementById('welcome');
 const homework = document.getElementById('homework');
+const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'; // เริ่มเร็ว ค่อย ๆ ช้าลงอย่างนุ่มนวล
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SPEED = reduceMotion ? 1 : 650; // มิลลิวินาที
 
 function greeting() {
   const hour = new Date().getHours();
@@ -13,9 +16,12 @@ function greeting() {
   return ['🌙', 'ราตรีสวัสดิ์', 'ดึกแล้ว ทำเท่าที่ไหวแล้วพักผ่อนด้วยนะ'];
 }
 
-function showWelcome() {
+function fillWelcome() {
   const [emoji, title, text] = greeting();
-  document.getElementById('greetEmoji').textContent = emoji;
+  const icon = document.getElementById('greetEmoji');
+  icon.textContent = emoji;
+  // ☀️ หมุนช้า ๆ ส่วนไอคอนอื่นลอยขึ้นลง
+  icon.className = emoji === '☀️' ? 'emoji sun' : 'emoji float';
   document.getElementById('greetTitle').textContent = `${title}, ${NAME}`;
   document.getElementById('greetText').textContent = text;
   // สรุปจำนวนงานจากข้อมูลที่บันทึกไว้ (อ่านอย่างเดียว)
@@ -23,16 +29,87 @@ function showWelcome() {
   try { left = JSON.parse(localStorage.getItem('homework-table') || '[]').filter(t => !t.done).length; } catch (e) {}
   document.getElementById('welcomeSummary').textContent =
     left ? `ตอนนี้เหลือการบ้าน ${left} งาน` : 'ตอนนี้ไม่มีการบ้านค้าง';
-  homework.hidden = true;
-  welcome.hidden = false;
 }
+
+// ตั้งค่าการเคลื่อนไหวของหน้าแรก (ms = 0 คือขยับตามนิ้วทันที)
+function moveWelcome(y, ms) {
+  welcome.style.transition = ms ? `transform ${ms}ms ${EASE}, opacity ${ms}ms ${EASE}` : 'none';
+  welcome.style.transform = `translateY(${y}px)`;
+  welcome.style.opacity = String(Math.max(0, 1 - Math.abs(y) / (window.innerHeight * 0.7)));
+}
+
+let busy = false;
 
 function showHomework() {
-  welcome.hidden = true;
+  if (busy || welcome.hidden) return;
+  busy = true;
+  // หน้าตารางค่อย ๆ ลอยขึ้นมาพร้อมกับที่หน้าแรกเลื่อนขึ้นไป
   homework.hidden = false;
   window.scrollTo(0, 0);
+  homework.style.transition = 'none';
+  homework.style.opacity = '0';
+  homework.style.transform = 'translateY(48px)';
+  void homework.offsetHeight; // บังคับให้เบราว์เซอร์จำค่าเริ่มต้นก่อน
+  homework.style.transition = `transform ${SPEED}ms ${EASE}, opacity ${SPEED}ms ${EASE}`;
+  homework.style.opacity = '1';
+  homework.style.transform = 'translateY(0)';
+  moveWelcome(-window.innerHeight * 0.45, SPEED);
+  welcome.style.opacity = '0';
+  setTimeout(() => {
+    welcome.hidden = true;
+    welcome.style.transition = welcome.style.transform = welcome.style.opacity = '';
+    homework.style.transition = homework.style.transform = homework.style.opacity = '';
+    busy = false;
+  }, SPEED + 30);
 }
 
-document.getElementById('enter').onclick = showHomework;
+function showWelcome() {
+  if (busy) return;
+  fillWelcome();
+  if (welcome.hidden === false) return;
+  busy = true;
+  // หน้าแรกค่อย ๆ ลอยลงมาปิดหน้าตาราง
+  welcome.hidden = false;
+  moveWelcome(-window.innerHeight * 0.25, 0);
+  welcome.style.opacity = '0';
+  void welcome.offsetHeight;
+  moveWelcome(0, SPEED);
+  welcome.style.opacity = '1';
+  setTimeout(() => {
+    homework.hidden = true;
+    welcome.style.transition = welcome.style.transform = welcome.style.opacity = '';
+    busy = false;
+  }, SPEED + 30);
+}
+
+// ปัดขึ้นเพื่อเข้าตาราง: หน้าแรกขยับตามนิ้ว ปล่อยแล้วเลื่อนต่อหรือเด้งกลับ
+let startY = null;
+let dragY = 0;
+welcome.addEventListener('pointerdown', e => {
+  if (busy) return;
+  startY = e.clientY;
+  dragY = 0;
+  welcome.setPointerCapture(e.pointerId);
+});
+welcome.addEventListener('pointermove', e => {
+  if (startY === null) return;
+  dragY = Math.min(0, e.clientY - startY);
+  moveWelcome(dragY, 0);
+});
+function endDrag() {
+  if (startY === null) return;
+  startY = null;
+  if (dragY < -80) showHomework();
+  else moveWelcome(0, SPEED / 2); // ลากไม่พอ เด้งกลับที่เดิม
+  dragY = 0;
+}
+welcome.addEventListener('pointerup', endDrag);
+welcome.addEventListener('pointercancel', endDrag);
+welcome.addEventListener('wheel', e => { if (e.deltaY > 10) showHomework(); }, { passive: true });
+document.addEventListener('keydown', e => {
+  if (!welcome.hidden && ['ArrowDown', 'PageDown', 'Enter', ' '].includes(e.key)) showHomework();
+});
+
 document.getElementById('back').onclick = showWelcome;
-showWelcome();
+fillWelcome();
+homework.hidden = true;
