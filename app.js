@@ -78,7 +78,7 @@ function showAlerts() {
 function addToCalendar(task, triggers = ['-PT15H']) {
   const clean = text => text.replace(/[\\;,]/g, '\\$&');
   const day = task.due.replaceAll('-', '');
-  const title = clean(`📚 อย่าลืมส่งงาน: ${task.detail} (${task.subject})`);
+  const title = clean(`⏰ อย่าลืมส่งงาน: ${task.detail} (${task.subject})`);
   const lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DoneDee//TH',
     'BEGIN:VEVENT',
