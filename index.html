@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
   <div id="splash"><img src="icon-192.png" alt="" width="112" height="112"></div>
@@ -30,31 +30,18 @@
         <path class="ink" d="M4021 -178Q4021 -138 4002 -116Q3965 -71 3898 -33Q3830 5 3753 5Q3648 5 3590 -52Q3532 -109 3532 -208Q3532 -277 3561 -336Q3590 -396 3642 -431Q3693 -466 3758 -466Q3816 -466 3851 -432Q3886 -397 3886 -338Q3886 -269 3836 -220Q3787 -170 3669 -141Q3694 -95 3764 -95Q3809 -95 3866 -126Q3924 -158 3966 -209Q3978 -223 3993 -223Q4006 -223 4014 -211Q4021 -199 4021 -178ZM3653 -221V-219Q3712 -233 3746 -261Q3780 -289 3780 -326Q3780 -345 3770 -356Q3759 -368 3741 -368Q3704 -368 3678 -325Q3653 -282 3653 -221Z"/>
       </svg>
     </h1>
-    <p>ใส่ชื่อเล่นของคุณก่อนเริ่มใช้งานนะ</p>
     <form id="nameForm">
       <input id="nameInput" maxlength="20" placeholder="ชื่อเล่น" autocomplete="off" required>
       <button type="submit">เริ่มใช้งาน</button>
     </form>
     <small>ชื่อนี้เก็บไว้ในเครื่องคุณเท่านั้น</small>
   </section>
-
-  <section id="welcome">
-    <div class="emoji" id="greetEmoji">🌸</div>
-    <h1 id="greetTitle"></h1>
-    <p id="greetText"></p>
-    <p id="welcomeSummary"></p>
-    <button type="button" id="changeName">เปลี่ยนชื่อ</button>
-    <div id="swipeHint" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
-      <span>เลื่อนขึ้นเพื่อดูการบ้าน</span>
+  <main id="homework">
+    <div class="topbar">
+      <button type="button" id="gear" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
     </div>
-  </section>
-
-  <main id="homework" hidden>
-    <button type="button" id="back" aria-label="กลับหน้าแรก">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-      หน้าแรก
-    </button>
     <h1>📝 My Homework</h1>
 
     <div id="alerts" hidden></div>
@@ -82,8 +69,37 @@
     <p><label>นำเข้ารายการจากไฟล์ <input id="import" type="file" accept=".json,application/json"></label></p>
   </main>
 
-  <script src="welcome.js?v=18"></script>
-  <script src="app.js?v=18"></script>
+
+  <div id="settings" hidden>
+    <div class="sheet">
+      <div class="sheet-head">
+        <button type="button" id="settingsBack" aria-label="ปิด">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="backIcon"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <h2 id="settingsTitle">Settings</h2>
+        <span class="head-space"></span>
+      </div>
+
+      <div id="settingsMain">
+        <button type="button" class="row" id="openAccount">
+          <span class="row-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span class="row-label">Account information</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#999" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div id="accountView" hidden>
+        <form id="accountForm">
+          <label>ชื่อเล่น <input id="accountName" maxlength="20" autocomplete="off" required></label>
+          <button type="submit">บันทึก</button>
+          <p id="accountSaved" hidden>บันทึกแล้ว ✓</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="welcome.js?v=25"></script>
+  <script src="app.js?v=25"></script>
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

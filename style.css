@@ -161,3 +161,43 @@ body { width: 100%; min-height: 100vh; min-height: 100dvh; }
 #welcomeInk svg { width: min(300px, 82vw); height: auto; overflow: visible; }
 #welcomeInk .ink { fill: #a0348f; stroke: #a0348f; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: reduce) { #splash { animation-duration: 0.01s; animation-delay: 0.6s; } #splash img { animation: none; } }
+#setup #welcomeInk { margin: 10px 0 24px; }
+
+/* ปุ่มชื่อผู้ใช้ (กดเพื่อเปลี่ยนชื่อ) */
+#userChip { display: inline-flex; align-items: center; gap: 6px; background: #fbd9f6; color: #a0348f;
+  font-weight: 700; padding: 8px 16px 8px 12px; border: none; border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(160, 52, 143, 0.18); cursor: pointer; margin-bottom: 4px; }
+#userChip:active { transform: scale(0.96); }
+#userLabel { max-width: 60vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#setup { transition: opacity 0.45s ease; }
+#setup.leaving { opacity: 0; }
+#cancelName { margin-top: 10px; background: transparent !important; color: #a0348f; border: none !important; text-decoration: underline; font-size: 14px !important; }
+#cancelName[hidden] { display: none; }
+
+/* ปุ่มฟันเฟือง */
+.topbar { display: flex; justify-content: flex-end; }
+#gear { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+  background: #fbd9f6; color: #a0348f; border: none; border-radius: 50%; box-shadow: 0 2px 6px rgba(160, 52, 143, 0.18); cursor: pointer; }
+#gear:active { transform: scale(0.93) rotate(30deg); }
+
+/* หน้า Settings / Account */
+#settings { position: fixed; inset: 0; z-index: 50; background: #f2f4f8; overflow-y: auto;
+  transform: translateY(100%); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+#settings.open { transform: translateY(0); }
+#settings[hidden] { display: none; }
+.sheet { max-width: 560px; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 24px; }
+.sheet-head { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; margin-bottom: 16px; }
+.sheet-head h2 { margin: 0; text-align: center; font-size: 1.15em; }
+#settingsBack { width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  background: #fbd9f6; color: #a0348f; border: none; border-radius: 50%; cursor: pointer; }
+.row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #fff; color: #222;
+  border: none; border-radius: 14px; font-size: 1.05em; text-align: left; cursor: pointer; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.row-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: #fbd9f6; color: #a0348f; }
+.row-label { flex: 1; font-weight: 700; }
+#accountForm { display: grid; gap: 12px; }
+#accountForm label { font-size: 0.95em; }
+#accountForm input { margin-top: 6px; font-size: 1.05em; }
+#accountForm button { background: #a0348f; font-size: 1.05em; }
+#accountSaved { margin: 0; text-align: center; color: #2b8a3e; font-weight: 700; }
+#accountSaved[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { #settings { transition: none; } }
