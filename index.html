@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
   <div id="splash"><img src="icon-192.png" alt="" width="112" height="112"></div>
@@ -117,8 +117,18 @@
     </div>
   </div>
 
-  <script src="welcome.js?v=29"></script>
-  <script src="app.js?v=29"></script>
+  <div id="remind">
+    <div class="remind-card">
+      <h2>🔔 เตือนในปฏิทินไหม</h2>
+      <label><input type="checkbox" value="-P2DT15H"> 3 วันก่อน (18:00)</label>
+      <label><input type="checkbox" value="-PT15H"> 1 วันก่อน (18:00)</label>
+      <label><input type="checkbox" value="-PT1H"> เช้าวันส่ง (08:00)</label>
+      <button type="button" id="remindOk">เพิ่มเข้าปฏิทิน</button>
+      <button type="button" id="remindSkip" class="soft">ไม่ต้องเตือน</button>
+    </div>
+  </div>
+  <script src="welcome.js?v=30"></script>
+  <script src="app.js?v=30"></script>
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

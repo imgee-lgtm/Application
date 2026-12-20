@@ -75,7 +75,7 @@ function showAlerts() {
 }
 
 // สร้างไฟล์ปฏิทิน ให้เตือน 18:00 น. ของวันก่อนส่ง
-function addToCalendar(task) {
+function addToCalendar(task, triggers = ['-PT15H']) {
   const clean = text => text.replace(/[\\;,]/g, '\\$&');
   const day = task.due.replaceAll('-', '');
   const title = clean(`📚 อย่าลืมส่งงาน: ${task.detail} (${task.subject})`);
@@ -87,9 +87,8 @@ function addToCalendar(task) {
     `DTSTART:${day}T090000`,
     `DTEND:${day}T100000`,
     `SUMMARY:${title}`,
-    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${title}`,
-    'TRIGGER:-PT15H', // 15 ชั่วโมงก่อน 09:00 = 18:00 ของเมื่อวาน
-    'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'
+    ...triggers.flatMap(t => ['BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${title}`, `TRIGGER:${t}`, 'END:VALARM']),
+    'END:VEVENT', 'END:VCALENDAR'
   ];
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar' }));
@@ -139,9 +138,27 @@ form.onsubmit = event => {
   event.preventDefault(); // ไม่ให้หน้าเว็บรีโหลด
   const values = {};
   fields.forEach(name => values[name] = document.getElementById(name).value);
-  tasks.push({ ...values, done: false });
+  const newTask = { ...values, done: false };
+  tasks.push(newTask);
   form.reset();
   save();
+  if (newTask.due && daysLeft(newTask.due) >= 0) openRemind(newTask);
+};
+
+// หน้าเลือกเวลาเตือนในปฏิทิน
+const remindBox = document.getElementById('remind');
+let remindTask = null;
+function openRemind(task) {
+  remindTask = task;
+  remindBox.querySelectorAll('input').forEach((box, i) => box.checked = i === 0);
+  remindBox.classList.add('open');
+}
+function closeRemind() { remindBox.classList.remove('open'); remindTask = null; }
+document.getElementById('remindSkip').onclick = closeRemind;
+document.getElementById('remindOk').onclick = () => {
+  const chosen = [...remindBox.querySelectorAll('input:checked')].map(box => box.value);
+  if (remindTask && chosen.length) addToCalendar(remindTask, chosen);
+  closeRemind();
 };
 
 // หน้าแก้ไขงาน: แสดงรายละเอียด แก้ไขได้ และลบได้
@@ -180,7 +197,7 @@ document.getElementById('editorDelete').onclick = () => {
     save();
   }
 };
-editorRemind.onclick = () => { if (current) addToCalendar(current); };
+editorRemind.onclick = () => { if (current) openRemind(current); };
 document.getElementById('editorClose').onclick = closeEditor;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !editor.hidden) closeEditor(); });
 

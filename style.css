@@ -220,3 +220,16 @@ body { width: 100%; min-height: 100vh; min-height: 100dvh; }
 #editorForm .danger { background: #fff; color: #e03131; border: 1px solid #e03131; }
 #editorForm [hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { #editor { transition: none; } }
+
+#remind { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(0,0,0,.4); visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
+#remind.open { visibility: visible; opacity: 1; }
+.remind-card { width: 100%; max-width: 480px; background: #fff; border-radius: 20px 20px 0 0;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px;
+  transform: translateY(40px); transition: transform .25s; }
+#remind.open .remind-card { transform: none; }
+.remind-card h2 { margin: 0 0 4px; font-size: 1.2rem; }
+.remind-card label { display: flex; align-items: center; gap: 10px; font-size: 1rem; }
+.remind-card input { width: 22px; height: 22px; }
+.remind-card button { padding: 12px; border: none; border-radius: 12px; font-size: 1rem; background: #a0348f; color: #fff; }
+.remind-card button.soft { background: #f3e8f1; color: #a0348f; }
