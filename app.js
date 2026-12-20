@@ -6,27 +6,7 @@ const summary = document.getElementById('summary');
 let tasks = JSON.parse(localStorage.getItem('homework-table')) || [];
 
 const fields = ['date', 'subject', 'detail', 'due'];
-const submitButton = document.getElementById('submit');
-const cancelButton = document.getElementById('cancel');
-let editing = null; // งานที่กำลังแก้ไข
-
-// นำข้อมูลเดิมขึ้นมาในฟอร์ม
-function startEdit(task) {
-  editing = task;
-  fields.forEach(name => document.getElementById(name).value = task[name]);
-  submitButton.textContent = 'บันทึกการแก้ไข';
-  cancelButton.hidden = false;
-  form.scrollIntoView({ behavior: 'smooth' });
-}
-
-// กลับเป็นฟอร์มเพิ่มงานตามปกติ
-function stopEdit() {
-  editing = null;
-  form.reset();
-  submitButton.textContent = 'เพิ่มการบ้าน';
-  cancelButton.hidden = true;
-}
-cancelButton.onclick = stopEdit;
+const appReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // บันทึกลงเครื่อง แล้ววาดหน้าจอใหม่
 function save() {
@@ -54,7 +34,7 @@ function setLabel(button, icon, text) {
   button.title = text;
   button.setAttribute('aria-label', text);
   const i = document.createElement('span');
-  i.textContent = icon;
+  if (icon.startsWith('<svg')) i.innerHTML = icon; else i.textContent = icon;
   const t = document.createElement('span');
   t.className = 'label';
   t.textContent = ' ' + text;
@@ -132,35 +112,16 @@ function render() {
     check.onchange = () => { task.done = check.checked; save(); };
 
     const edit = document.createElement('button');
-    setLabel(edit, '✏️', 'แก้ไข');
+    setLabel(edit, '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>', 'แก้ไข');
     edit.className = 'edit';
-    edit.onclick = () => startEdit(task);
-
-    const del = document.createElement('button');
-    setLabel(del, '🗑️', 'ลบ');
-    del.onclick = () => {
-      if (confirm('ลบการบ้านนี้ใช่ไหม')) {
-        if (editing === task) stopEdit();
-        tasks = tasks.filter(t => t !== task);
-        save();
-      }
-    };
+    edit.onclick = () => openEditor(task);
 
     cell(row, showDate(task.date));
     cell(row, task.subject, 'left');
     cell(row, task.detail, 'left');
     cell(row, showDate(task.due), 'due');
     cell(row, check);
-    const actions = document.createElement('span');
-    actions.append(edit, ' ', del);
-    if (!task.done && task.due && daysLeft(task.due) >= 0) {
-      const remind = document.createElement('button');
-      setLabel(remind, '🔔', 'เตือน');
-      remind.className = 'edit';
-      remind.onclick = () => addToCalendar(task);
-      actions.prepend(remind, ' ');
-    }
-    cell(row, actions);
+    cell(row, edit);
   });
 
   // รายชื่อวิชาเดิมไว้ให้เลือก
@@ -173,18 +134,55 @@ function render() {
   summary.textContent = `เหลือการบ้าน ${left} งาน`;
 }
 
-// เมื่อกดปุ่มเพิ่ม หรือบันทึกการแก้ไข
+// เมื่อกดปุ่มเพิ่มการบ้าน
 form.onsubmit = event => {
   event.preventDefault(); // ไม่ให้หน้าเว็บรีโหลด
   const values = {};
   fields.forEach(name => values[name] = document.getElementById(name).value);
-
-  if (editing) Object.assign(editing, values); // แก้งานเดิม
-  else tasks.push({ ...values, done: false }); // เพิ่มงานใหม่
-
-  stopEdit();
+  tasks.push({ ...values, done: false });
+  form.reset();
   save();
 };
+
+// หน้าแก้ไขงาน: แสดงรายละเอียด แก้ไขได้ และลบได้
+const editor = document.getElementById('editor');
+const editorForm = document.getElementById('editorForm');
+const editorRemind = document.getElementById('editorRemind');
+let current = null;
+
+function openEditor(task) {
+  current = task;
+  fields.forEach(name => document.getElementById('e_' + name).value = task[name] || '');
+  editorRemind.hidden = !(!task.done && task.due && daysLeft(task.due) >= 0);
+  editor.hidden = false;
+  void editor.offsetHeight;
+  editor.classList.add('open');
+}
+
+function closeEditor() {
+  editor.classList.remove('open');
+  document.activeElement && document.activeElement.blur();
+  setTimeout(() => { editor.hidden = true; current = null; }, appReduceMotion ? 1 : 350);
+}
+
+editorForm.onsubmit = event => {
+  event.preventDefault();
+  if (!current) return;
+  fields.forEach(name => current[name] = document.getElementById('e_' + name).value);
+  closeEditor();
+  save();
+};
+
+document.getElementById('editorDelete').onclick = () => {
+  if (current && confirm('ลบการบ้านนี้ใช่ไหม')) {
+    tasks = tasks.filter(t => t !== current);
+    closeEditor();
+    save();
+  }
+};
+editorRemind.onclick = () => { if (current) addToCalendar(current); };
+document.getElementById('editorClose').onclick = closeEditor;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !editor.hidden) closeEditor(); });
 
 render();
 
@@ -193,7 +191,6 @@ document.getElementById('import').onchange = async event => {
   const file = event.target.files[0];
   if (!file) return;
   if (tasks.length === 0 || confirm('แทนที่รายการทั้งหมดด้วยข้อมูลในไฟล์ใช่ไหม')) {
-    stopEdit();
     tasks = JSON.parse(await file.text());
     save();
   }
