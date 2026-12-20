@@ -1,5 +1,5 @@
 // ทำให้แอปเปิดได้แม้ไม่มีอินเทอร์เน็ต
-const CACHE = 'my-homework-v30';
+const CACHE = 'my-homework-v33';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'welcome.js', 'manifest.json', 'icon-180.png', 'icon-192.png'];
 
 self.addEventListener('install', event => {

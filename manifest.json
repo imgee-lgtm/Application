@@ -1,6 +1,6 @@
 {
-  "name": "My Homework",
-  "short_name": "My Homework",
+  "name": "DoneDee",
+  "short_name": "DoneDee",
   "start_url": "./",
   "display": "standalone",
   "orientation": "any",

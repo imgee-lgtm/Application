@@ -80,7 +80,7 @@ function addToCalendar(task, triggers = ['-PT15H']) {
   const day = task.due.replaceAll('-', '');
   const title = clean(`📚 อย่าลืมส่งงาน: ${task.detail} (${task.subject})`);
   const lines = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//My Homework//TH',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DoneDee//TH',
     'BEGIN:VEVENT',
     `UID:${Date.now()}@my-homework`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, '')}`,
